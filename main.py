@@ -16,6 +16,15 @@ ENTRY = (
 
 
 def main() -> None:
+    # Guard the competition gate before writing: one sentence, 1-180
+    # characters, no surrounding whitespace. Fail loudly instead of
+    # silently writing an entry the gate would refuse.
+    if not 1 <= len(ENTRY) <= 180:
+        raise SystemExit(
+            f"entry is {len(ENTRY)} characters, outside the 1-180 gate"
+        )
+    if ENTRY.strip() != ENTRY or ENTRY.count(".") != 1:
+        raise SystemExit("entry must be a single sentence with no surrounding whitespace")
     out = Path(os.environ.get("OUTPUT_DIR", "/output")) / "entry.txt"
     out.parent.mkdir(parents=True, exist_ok=True)
     # Write via a temp file and replace, so entry.txt always lands with
